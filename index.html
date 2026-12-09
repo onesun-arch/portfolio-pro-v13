@@ -94,7 +94,7 @@ $('install').onclick=async()=>{if(!installPrompt)return;await installPrompt.prom
 window.addEventListener('appinstalled',()=>{$('install').hidden=true;$('installStatus').textContent=pick('앱 설치가 완료되었습니다.','App installed.')});
 
 Object.assign(T.ko,{heroHeadline:'바다와 기술, 새로운 가능성.',galleryHint:'옆으로 넘겨 프로젝트를 탐색하세요.'});Object.assign(T.en,{heroHeadline:'Ocean meets technology.',galleryHint:'Explore the projects horizontally.'});
-function galleryMove(dir){const g=$('cards');if(typeof g.scrollBy==='function')g.scrollBy({left:dir*Math.max(240,g.clientWidth*.68),behavior:'smooth'})}
+function galleryMove(dir){const g=$('cards');if(typeof g.scrollBy==='function')g.scrollBy({left:dir*Math.round(Math.max(240,g.clientWidth*.68)),behavior:'smooth'})}
 $('prev').onclick=()=>galleryMove(-1);$('next').onclick=()=>galleryMove(1);
 render();if(typeof IntersectionObserver==='function'&&typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}},{threshold:.12});document.querySelectorAll('main > section:not(.hero)').forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
