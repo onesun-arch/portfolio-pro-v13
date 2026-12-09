@@ -1,0 +1,15 @@
+PASS initial 6 projects and 6 certifications
+PASS all translation keys present
+PASS project search and no results
+PASS category filter and certificate status filter
+PASS project modal, existing links, and local feature route
+PASS news search URL
+PASS bookmarks save, duplicate, malformed URL, deletion
+PASS theme preference persisted
+PASS task add, persist, complete, remove
+PASS lab arithmetic, MCP, outline, score
+PASS water form rejects invalid range and calculates
+PASS manifest and cache assets exist
+PASS safe import validation
+PASS record import merges tasks and bookmarks
+ALL PASSED (DOM simulation, not a browser)
