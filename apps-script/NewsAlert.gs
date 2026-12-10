@@ -1,12 +1,13 @@
 /**
  * Portfolio Studio - Google News RSS morning email.
  *
- * Paste this file into a new Google Apps Script project. Replace only the
- * recipient placeholder, then run setupNewsAlert() once and approve access.
+ * Paste this file into a new Google Apps Script project, then run
+ * setupNewsAlert() once and approve access. It sends to the current Google
+ * account unless recipient is filled in explicitly.
  * No Gmail password, app password, API key, Python, or Ollama is used here.
  */
 const NEWS_ALERT_CONFIG = {
-  recipient: 'YOUR_EMAIL@example.com',
+  recipient: '', // 비워 두면 현재 Google 계정으로 보냅니다.
   query: 'aquaculture salmon fisheries',
   style: 'brief',
   maxArticles: 5,
@@ -20,9 +21,7 @@ const NEWS_ALERT_STYLES = {
 };
 
 function setupNewsAlert() {
-  if (NEWS_ALERT_CONFIG.recipient.indexOf('YOUR_EMAIL') === 0) {
-    throw new Error('NewsAlert.gs의 recipient를 본인 이메일 주소로 바꾼 뒤 다시 실행하세요.');
-  }
+  getRecipient_();
   deleteNewsAlertTriggers_();
   createDailyNewsAlertTrigger_();
   sendDailyNewsDigest();
@@ -45,12 +44,19 @@ function sendDailyNewsDigest() {
   var plain = buildPlainEmail_(sentArticles, hasNew, styleText, now);
   var html = buildHtmlEmail_(sentArticles, hasNew, styleText, now);
 
-  GmailApp.sendEmail(NEWS_ALERT_CONFIG.recipient, subject, plain, {
+  GmailApp.sendEmail(getRecipient_(), subject, plain, {
     htmlBody: html,
     name: 'Portfolio Studio 뉴스 알림',
   });
 
   saveState_(articles.map(function (article) { return article.url; }).concat(state));
+}
+
+function getRecipient_() {
+  var configured = String(NEWS_ALERT_CONFIG.recipient || '').trim();
+  var accountEmail = configured || Session.getEffectiveUser().getEmail();
+  if (!accountEmail) throw new Error('수신 이메일을 확인할 수 없습니다. CONFIG의 recipient에 직접 입력하세요.');
+  return accountEmail;
 }
 
 function createDailyNewsAlertTrigger_() {

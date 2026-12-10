@@ -6,7 +6,7 @@
 
 1. [Google Apps Script](https://script.google.com/)에서 새 프로젝트를 만듭니다.
 2. `apps-script/NewsAlert.gs`의 전체 내용을 복사해 붙여넣습니다.
-3. 코드 상단의 `YOUR_EMAIL@example.com`을 메일을 받을 주소로 바꿉니다.
+3. `recipient`는 비워 두면 현재 로그인한 Google 계정으로 보냅니다. 다른 주소로 받고 싶을 때만 본인 주소로 바꿉니다.
 4. 함수 목록에서 `setupNewsAlert`를 선택하고 `실행`을 누릅니다.
 5. 처음 한 번 Google 권한을 승인합니다.
 6. 테스트 메일이 도착하면 설정이 끝납니다.
