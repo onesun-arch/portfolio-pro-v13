@@ -555,10 +555,11 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
   const alertText=k=>(alertCopy[currentAlertLang()]||alertCopy.ko)[k];
   const alertPanel=document.createElement('aside');alertPanel.className='news-alert-panel';alertPanel.innerHTML='<div><strong id="newsAlertTitle"></strong><p id="newsAlertDesc" class="small"></p></div><div class="alert-actions"><button id="enableNewsAlerts" type="button"></button><button id="checkNewsAlerts" type="button"></button></div><p id="newsAlertStatus" class="small" role="status"></p>';
   $('news').querySelector('.news-control')?.append(alertPanel);
+  const newsAlertCourse=document.createElement('a');newsAlertCourse.id='newsAlertCourse';newsAlertCourse.className='small';newsAlertCourse.href='https://edu.aicea.or.kr/maritime-pro/02/';newsAlertCourse.target='_blank';newsAlertCourse.rel='noopener noreferrer';$('newsAlertStatus')?.before(newsAlertCourse);
   const alertStatus=msg=>{const el=$('newsAlertStatus');if(el)el.textContent=msg};
   function renderNewsAlert(){
     if(!$('newsAlertTitle'))return;
-    $('newsAlertTitle').textContent=alertText('title');$('newsAlertDesc').textContent=alertText('desc');
+    $('newsAlertTitle').textContent=alertText('title');$('newsAlertDesc').textContent=alertText('desc');$('newsAlertCourse').textContent=pick('뉴스 자동화 알림 학습 과정 ↗','News automation course ↗');
     const enabled=newsAlertState.enabled;$('enableNewsAlerts').textContent=enabled?alertText('disable'):alertText('enable');$('checkNewsAlerts').textContent=alertText('check');
     alertStatus(enabled?alertText('enabled'):alertText('disabled'));
   }
