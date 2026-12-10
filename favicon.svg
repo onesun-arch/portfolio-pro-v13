@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">HAN TAEYANG Portfolio Studio</title>
+  <desc id="desc">HT 모노그램이 있는 포트폴리오 스튜디오 아이콘</desc>
+  <defs>
+    <linearGradient id="glass" x1="8" y1="4" x2="57" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6de3c4"/>
+      <stop offset=".58" stop-color="#9ac9b3"/>
+      <stop offset="1" stop-color="#dfaa82"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="8" y1="8" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff9e8" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#fff9e8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="#142d32"/>
+  <rect x="5" y="5" width="54" height="54" rx="14" fill="url(#glass)" stroke="#fff9e8" stroke-opacity=".72"/>
+  <path d="M8 19C18 9 35 7 51 13" fill="none" stroke="url(#shine)" stroke-linecap="round" stroke-width="4"/>
+  <path d="M17 20v24M28 20v24M17 32h11M36 20h15M43.5 20v24" fill="none" stroke="#17383a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="51" cy="47" r="2.5" fill="#fff9e8"/>
+</svg>
