@@ -1,0 +1,1 @@
+{"name":"han-portfolio-studio-v9","private":true,"scripts":{"test":"node tests/smoke.cjs","test:browser":"node tests/browser.cjs"},"devDependencies":{"playwright":"^1.51.0"}}

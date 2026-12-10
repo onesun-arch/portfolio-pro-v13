@@ -1,10 +1,13 @@
 PASS gallery previous and next controls
+PASS all collage tiles open the corresponding project
+PASS all 6 modal actions mount actual feature, keep dialog open and restore on back/close
 PASS initial 6 projects and 6 certifications
 PASS all translation keys present
 PASS project search and no results
 PASS category filter and certificate status filter
 PASS project modal, existing links, and local feature route
 PASS news search URL
+PASS snapshot search and save
 PASS bookmarks save, duplicate, malformed URL, deletion
 PASS theme preference persisted
 PASS task add, persist, complete, remove
@@ -14,3 +17,18 @@ PASS manifest and cache assets exist
 PASS safe import validation
 PASS record import merges tasks and bookmarks
 ALL PASSED (DOM simulation, not a browser)
+127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/news?q=salmon HTTP/1.1" 502 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /server.py HTTP/1.1" 404 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "POST /api/analyze HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:01:27] "POST /api/analyze HTTP/1.1" 200 -
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.528s
+
+OK
+
+REAL BROWSER: launch attempted, failed because /usr/lib/chromium/chromium not found. Actual rendering/mobile/PWA and live Ollama/RSS not verified in this turn.
