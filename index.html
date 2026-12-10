@@ -545,11 +545,14 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
 (function(){
   const alertStyle=document.createElement('style');alertStyle.textContent='.news-alert-panel{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.36);backdrop-filter:blur(14px);display:grid;gap:10px}.news-alert-panel strong{font-size:17px}.news-alert-panel p{margin:0}.alert-actions{display:flex;flex-wrap:wrap;gap:8px}.alert-actions button{min-height:42px}.news-alert-panel #enableNewsAlerts{background:var(--cta);color:var(--ctatext);border-color:transparent}.news-alert-panel #enableNewsAlerts:hover{background:var(--a);color:#fff}@media(max-width:520px){.news-alert-panel{padding:15px}.alert-actions button{flex:1 1 140px}}';document.head.append(alertStyle);
   const alertCopy={ko:{title:'뉴스 알림',desc:'앱을 열어 둔 동안 새 RSS 기사를 확인합니다. 휴대폰에서 알림 권한을 허용하세요.',enable:'알림 켜기',disable:'알림 끄기',check:'새 뉴스 확인',unsupported:'이 브라우저는 알림을 지원하지 않습니다.',permission:'브라우저 알림 권한이 필요합니다.',enabled:'알림 켜짐 · 앱을 열어 둔 동안 15분마다 확인합니다.',disabled:'알림이 꺼져 있습니다.',server:'실시간 확인은 START_V13.bat로 로컬 서버를 실행한 뒤 가능합니다.',first:'현재 기사를 기준으로 알림을 준비했습니다.',newArticles:'새 뉴스 {n}건을 확인했습니다.',error:'뉴스 확인 실패 · 로컬 서버와 Ollama는 알림 자체에는 필요하지 않지만 RSS 서버가 필요합니다.'},en:{title:'News alerts',desc:'Checks for new RSS articles while the app is open. Allow browser notifications on your phone.',enable:'Enable alerts',disable:'Disable alerts',check:'Check news',unsupported:'This browser does not support notifications.',permission:'Browser notification permission is required.',enabled:'Alerts on · checks every 15 minutes while the app is open.',disabled:'Alerts are off.',server:'Live checks require the local server from START_V13.bat.',first:'The current articles are now used as the alert baseline.',newArticles:'Found {n} new article(s).',error:'News check failed · the local RSS server is required.'}};
-  let newsAlertState=read('ht-news-alerts',{enabled:false,seen:[],initialized:false});
+  const alertRead=(key,f)=>typeof read==='function'?read(key,f):(()=>{try{return JSON.parse(localStorage.getItem(key))??f}catch{return f}})();
+  const alertWrite=(key,value)=>typeof write==='function'?write(key,value):(()=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}})();
+  const currentAlertLang=()=>typeof lang==='string'?lang:(document.documentElement.lang==='en'?'en':'ko');
+  let newsAlertState=alertRead('ht-news-alerts',{enabled:false,seen:[],initialized:false});
   if(!newsAlertState||typeof newsAlertState!=='object')newsAlertState={enabled:false,seen:[],initialized:false};
   if(!Array.isArray(newsAlertState.seen))newsAlertState.seen=[];
   let newsAlertTimer=null;
-  const alertText=k=>(alertCopy[lang]||alertCopy.ko)[k];
+  const alertText=k=>(alertCopy[currentAlertLang()]||alertCopy.ko)[k];
   const alertPanel=document.createElement('aside');alertPanel.className='news-alert-panel';alertPanel.innerHTML='<div><strong id="newsAlertTitle"></strong><p id="newsAlertDesc" class="small"></p></div><div class="alert-actions"><button id="enableNewsAlerts" type="button"></button><button id="checkNewsAlerts" type="button"></button></div><p id="newsAlertStatus" class="small" role="status"></p>';
   $('news').querySelector('.news-control')?.append(alertPanel);
   const alertStatus=msg=>{const el=$('newsAlertStatus');if(el)el.textContent=msg};
@@ -559,7 +562,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
     const enabled=newsAlertState.enabled;$('enableNewsAlerts').textContent=enabled?alertText('disable'):alertText('enable');$('checkNewsAlerts').textContent=alertText('check');
     alertStatus(enabled?alertText('enabled'):alertText('disabled'));
   }
-  function saveNewsAlert(){return write('ht-news-alerts',newsAlertState)}
+  function saveNewsAlert(){return alertWrite('ht-news-alerts',newsAlertState)}
   function notifyNews(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body,tag:'ht-news-alert'});}
   async function checkNewsAlerts(){
     if(!newsAlertState.enabled){alertStatus(alertText('disabled'));return}
@@ -568,7 +571,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
       const response=await fetch('/api/news?q='+encodeURIComponent(q),{cache:'no-store'});if(!response.ok)throw Error('RSS unavailable');
       const data=await response.json();const rows=Array.isArray(data.articles)?data.articles:[];const previous=new Set(newsAlertState.seen);const wasInitialized=Boolean(newsAlertState.initialized);const urls=rows.map(a=>a.url).filter(Boolean);const fresh=wasInitialized?rows.filter(a=>a.url&&!previous.has(a.url)):[];
       newsAlertState.seen=[...new Set([...urls,...newsAlertState.seen])].slice(0,100);newsAlertState.initialized=true;saveNewsAlert();
-      if(fresh.length){const first=fresh[0];notifyNews(alertText('title'),(lang==='ko'&&first.koTitle?first.koTitle:first.title)||alertText('title'));alertStatus(alertText('newArticles').replace('{n}',String(fresh.length)))}else if(!wasInitialized)alertStatus(alertText('first'));else alertStatus(alertText('enabled'));
+      if(fresh.length){const first=fresh[0];notifyNews(alertText('title'),(currentAlertLang()==='ko'&&first.koTitle?first.koTitle:first.title)||alertText('title'));alertStatus(alertText('newArticles').replace('{n}',String(fresh.length)))}else if(!wasInitialized)alertStatus(alertText('first'));else alertStatus(alertText('enabled'));
     }catch{alertStatus(alertText('server'))}
   }
   $('enableNewsAlerts')?.addEventListener('click',async()=>{
