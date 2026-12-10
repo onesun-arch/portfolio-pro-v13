@@ -12,3 +12,16 @@
 - 실제 브라우저: 서버 실행 후 별도 터미널에서 `npm install`, `npx playwright install chromium`, `node tests/browser.cjs` (Node.js 필요).
 - 먼저 실제 브라우저 테스트를 완료하고, V13의 기능창 및 320px에서 텍스트 겹침을 추가로 검토한다.
 - Git: `git status`, `git log -5 --oneline`. 임시 Git 작성자만 설정되어 있으며 원격 저장소 없음.
+
+## 2026-12-10 자격증·glass UI 업데이트
+
+- 자격증 및 인증 데이터를 보유 16개, 필기 합격 2개, 2027년 취득 예정 4개로 확장했다.
+- 화면에는 국가기술자격증, SDI, SCDA, 응급처치·안전, 정보기술, 필기 합격, 취득 예정 카테고리와 상태 필터가 표시된다.
+- 최종 목표는 사용자가 제공한 값인 21개를 그대로 표시한다. 세부 항목 합계는 22개이므로 데이터 확인 필요 항목이다.
+- 반투명 유리 표면, 빛 번짐, 비대칭 카드, 낭만적인 세리프 제목을 기존 반응형 구조 위에 보강했다.
+- `npm.cmd test`와 `python tests/test_server.py`가 통과했다.
+- 설치된 Google Chrome으로 1920/1440/768/390/320px에서 자격증 22개, 보유 필터 16개, 한영 전환, 다크모드, 가로 넘침 0을 확인했다.
+- 320px에서 서비스워커 활성화와 오프라인 재로딩을 확인했다.
+- 로컬 MCP는 실제 `20` 응답, Ollama `qwen2.5:3b`는 실제 응답을 확인했다.
+- Google News RSS는 이 실행 환경에서 실제 요청이 502로 실패했으며, 스냅샷 fallback이 유지된다.
+- 실제 확인 캡처: `tests/screenshots/verified-1920.png`, `verified-1440.png`, `verified-768.png`, `verified-390.png`, `verified-320.png`, `verified-certificates-390.png`.
