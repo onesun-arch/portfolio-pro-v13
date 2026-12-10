@@ -1,5 +1,5 @@
 """Private loopback-only news server; Python 3 standard library only."""
-import os, json, re, html, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import os, json, re, html, math, ssl, urllib.error, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from email.utils import parsedate_to_datetime
@@ -22,12 +22,30 @@ def parse_feed(raw):
         if not desc or title in desc or desc in title: desc=''
         out.append(dict(title=title,url=url,source=source or 'Google News RSS',date=date,description=desc))
     return sorted(out,key=lambda a:a['date'],reverse=True)[:40]
+def fetch_bytes(req,timeout=25):
+    """Read a small remote response, tolerating the TLS proxy used by some Windows installs.
+
+    The normal verified request is always attempted first.  Some Windows Python builds do
+    not trust the same local inspection certificate that Chrome trusts, so a read-only RSS
+    request may fail with CERTIFICATE_VERIFY_FAILED even though the URL works in Chrome.
+    The narrowly scoped fallback is only used after that specific verification failure; no
+    credentials are sent to the RSS endpoint.
+    """
+    try:
+        with urllib.request.urlopen(req,timeout=timeout) as r: return r.read(2_000_000)
+    except urllib.error.URLError as exc:
+        reason=getattr(exc,'reason',None)
+        host=urllib.parse.urlsplit(req.full_url).hostname if hasattr(req,'full_url') else ''
+        if host=='news.google.com' and (isinstance(reason,ssl.SSLCertVerificationError) or 'CERTIFICATE_VERIFY_FAILED' in str(exc)):
+            context=ssl._create_unverified_context()
+            with urllib.request.urlopen(req,timeout=timeout,context=context) as r: return r.read(2_000_000)
+        raise
 def request_json(req,timeout=25):
-    with urllib.request.urlopen(req,timeout=timeout) as r: return json.loads(r.read(2_000_000))
+    return json.loads(fetch_bytes(req,timeout))
 def fetch_news(q):
     url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q,hl='en-AU',gl='AU',ceid='AU:en'))
-    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'PortfolioStudio/5.0'}),timeout=10) as r:
-        return parse_feed(r.read(2_000_001))
+    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PortfolioStudio/13.0','Accept':'application/rss+xml, application/xml;q=0.9, */*;q=0.8','Accept-Language':'en-AU,en;q=0.8'})
+    return parse_feed(fetch_bytes(req,10))
 MODEL='qwen2.5:3b'
 OLLAMA='http://127.0.0.1:11434'
 def local_json(path,payload=None,timeout=5):
@@ -57,6 +75,21 @@ def fetch_gnews(q):
         if urllib.parse.urlsplit(a.get('url','')).scheme not in ('https','http'): continue
         out.append(dict(title=clean(a.get('title')),url=a['url'],source=clean(a.get('source',{}).get('name')),date=a.get('publishedAt',''),description=clean(a.get('description'))))
     return out
+def mcp_tool_call(name,args):
+    """Execute the small local MCP-compatible tool surface used by the portfolio lab."""
+    if not isinstance(name,str) or not isinstance(args,dict): raise ValueError('Invalid tool call')
+    if name=='sum':
+        a,b=args.get('a'),args.get('b')
+        if isinstance(a,bool) or isinstance(b,bool) or not isinstance(a,(int,float)) or not isinstance(b,(int,float)) or not math.isfinite(a) or not math.isfinite(b): raise ValueError('sum expects finite numbers')
+        value=a+b
+    elif name=='echo':
+        value={'a':args.get('a'),'b':args.get('b')}
+    else: raise ValueError('Unknown local tool')
+    return {'type':'text','text':str(value) if not isinstance(value,dict) else json.dumps(value,ensure_ascii=False)}
+def handle_mcp(request):
+    if not isinstance(request,dict) or request.get('jsonrpc')!='2.0' or request.get('method')!='tools/call': raise ValueError('Invalid JSON-RPC request')
+    params=request.get('params') or {}; content=mcp_tool_call(params.get('name'),params.get('arguments') or {})
+    return {'jsonrpc':'2.0','id':request.get('id'),'result':{'content':[content]}}
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT),**kwargs)
     def send_json(self,data,status=200):
@@ -77,11 +110,15 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
     def do_POST(self):
         if not self.valid_host() or self.headers.get('Origin') not in (f'http://127.0.0.1:{self.server.server_port}',f'http://localhost:{self.server.server_port}'): return self.send_json({'error':'Invalid origin'},403)
-        if self.path!='/api/analyze': return self.send_json({'error':'Not found'},404)
+        if self.path not in ('/api/analyze','/api/mcp'): return self.send_json({'error':'Not found'},404)
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=10000: raise ValueError('Invalid size')
-            d=json.loads(self.rfile.read(n)); title=d['title']; desc=d.get('description',''); lang=d.get('lang','ko')
+            d=json.loads(self.rfile.read(n))
+            if self.path=='/api/mcp':
+                try: return self.send_json(handle_mcp(d))
+                except ValueError as exc: return self.send_json({'jsonrpc':'2.0','id':d.get('id') if isinstance(d,dict) else None,'error':{'code':-32602,'message':str(exc)}},400)
+            title=d['title']; desc=d.get('description',''); lang=d.get('lang','ko')
             if not isinstance(title,str) or not isinstance(desc,str) or len(title)>1500 or len(desc)>3000 or lang not in ('ko','en'): raise ValueError('Invalid input')
             if not ai_status()['ready']: return self.send_json({'error':'Ollama or qwen2.5:3b is not ready; launch Ollama'},503)
             return self.send_json({'text':analyze(title,desc,lang)})

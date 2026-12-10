@@ -37,5 +37,11 @@ class Test(unittest.TestCase):
     self.assertEqual(e.exception.code,503)
    with patch('server.ai_status',return_value={'ready':True}),patch('server.analyze',return_value='Translated'):
     with urllib.request.urlopen(req) as r:self.assertEqual(json.load(r)['text'],'Translated')
+   mcp_req=urllib.request.Request(base+'/api/mcp',data=json.dumps({'jsonrpc':'2.0','id':7,'method':'tools/call','params':{'name':'sum','arguments':{'a':12,'b':8}}}).encode(),headers={'Origin':base,'Content-Type':'application/json'})
+   with urllib.request.urlopen(mcp_req) as r:
+    mcp=json.load(r);self.assertEqual(mcp['result']['content'][0]['text'],'20');self.assertEqual(mcp['id'],7)
+   bad_mcp=urllib.request.Request(base+'/api/mcp',data=json.dumps({'jsonrpc':'2.0','id':8,'method':'tools/call','params':{'name':'unknown','arguments':{}}}).encode(),headers={'Origin':base,'Content-Type':'application/json'})
+   with self.assertRaises(urllib.error.HTTPError) as e:urllib.request.urlopen(bad_mcp)
+   self.assertEqual(e.exception.code,400)
   finally:srv.shutdown();srv.server_close()
 if __name__=='__main__':unittest.main()
