@@ -586,4 +586,14 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWor
   if(newsAlertState.enabled&&'Notification'in window&&Notification.permission==='granted')newsAlertTimer=setInterval(checkNewsAlerts,15*60*1000);
   renderNewsAlert();
 })();
-</script></body></html>
+</script><style id="mobile-layout-overrides">
+@media (max-width:520px){
+  /* Keep iPhone touch targets comfortable without making controls span the screen. */
+  button{min-height:44px;padding:8px 12px}
+  .primary{min-height:44px;padding:10px 18px}
+  .nav button{min-height:44px;padding:7px 11px}
+  .newsform button,.taskform button,.sourceLinks button,.filters button{width:auto;min-width:0;flex:0 0 auto}
+  .news-alert-panel .alert-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .news-alert-panel .alert-actions button{flex:0 0 auto;min-width:0;padding-inline:12px}
+}
+</style></body></html>
