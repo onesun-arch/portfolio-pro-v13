@@ -1,6 +1,7 @@
 PASS gallery previous and next controls
 PASS all collage tiles open the corresponding project
 PASS all 6 modal actions mount actual feature, keep dialog open and restore on back/close
+PASS all six new miniature project covers open correct details
 PASS initial 6 projects and 6 certifications
 PASS all translation keys present
 PASS project search and no results
@@ -17,17 +18,17 @@ PASS manifest and cache assets exist
 PASS safe import validation
 PASS record import merges tasks and bookmarks
 ALL PASSED (DOM simulation, not a browser)
-127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/news?q=salmon HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/news?q=salmon HTTP/1.1" 502 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/news?q=salmon HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/status HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /server.py HTTP/1.1" 404 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "POST /api/analyze HTTP/1.1" 503 -
-127.0.0.1 - - [10/Dec/2026 09:04:58] "POST /api/analyze HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/news?q=salmon HTTP/1.1" 502 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /server.py HTTP/1.1" 404 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "POST /api/analyze HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:08:40] "POST /api/analyze HTTP/1.1" 200 -
 .....
 ----------------------------------------------------------------------
-Ran 5 tests in 0.525s
+Ran 5 tests in 0.553s
 
 OK
 
