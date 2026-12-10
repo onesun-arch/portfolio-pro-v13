@@ -11,7 +11,14 @@
 - `python tests/test_server.py`
 - 실제 브라우저: 서버 실행 후 별도 터미널에서 `npm install`, `npx playwright install chromium`, `node tests/browser.cjs` (Node.js 필요).
 - 먼저 실제 브라우저 테스트를 완료하고, V13의 기능창 및 320px에서 텍스트 겹침을 추가로 검토한다.
-- Git: `git status`, `git log -5 --oneline`. 임시 Git 작성자만 설정되어 있으며 원격 저장소 없음.
+- Git: `git status`, `git log -5 --oneline`. 저장소는 `portfolio-pro-v13` 폴더의 `main` 브랜치이며, 상위 다운로드 폴더는 저장소가 아니다. 로컬 작성자는 `Codex (local draft) <codex@users.noreply.github.com>`이고 원격 저장소는 없다.
+
+## Git 설정 확인
+
+- 저장소 범위: `portfolio-pro-v13` 폴더만 사용한다.
+- GitHub 공개 범위: 비공개 저장소로 준비한다.
+- GitHub 저장소 생성, push, 배포: 외부 공개 금지 원칙에 따라 아직 실행하지 않는다.
+- 실제 사용자의 GitHub 이름과 이메일은 확인하지 않고 추측하지 않는다.
 
 ## 2026-12-10 자격증·glass UI 업데이트
 
