@@ -1,5 +1,5 @@
 # Codex에서 이어서 작업하기
-1. ZIP을 완전히 압축 해제한다. 폴더 `portfolio-pro-v13`를 Codex 앱에서 로컬 프로젝트로 연다. 이 폴더에는 Git 기록도 들어 있다. GitHub에 올릴 필요 없다.
+1. ZIP을 완전히 압축 해제한다. 폴더 `portfolio-pro-v13`를 Codex 앱에서 로컬 프로젝트로 연다. 이 폴더에는 Git 기록이 들어 있고, 비공개 GitHub 저장소 `https://github.com/onesun-arch/portfolio-pro-v13`와 연결되어 있다.
 2. 기존 V12에서 저장한 학습 기록과 기사 북마크가 있다면 내보내고 V13에서 가져온다.
 3. START_V13.bat를 실행한다. http://127.0.0.1:8773 가 열리면 V13이다.
 4. Codex에 아래 요청을 입력한다.
@@ -11,14 +11,14 @@
 - `python tests/test_server.py`
 - 실제 브라우저: 서버 실행 후 별도 터미널에서 `npm install`, `npx playwright install chromium`, `node tests/browser.cjs` (Node.js 필요).
 - 먼저 실제 브라우저 테스트를 완료하고, V13의 기능창 및 320px에서 텍스트 겹침을 추가로 검토한다.
-- Git: `git status`, `git log -5 --oneline`. 저장소는 `portfolio-pro-v13` 폴더의 `main` 브랜치이며, 상위 다운로드 폴더는 저장소가 아니다. 로컬 작성자는 `Codex (local draft) <codex@users.noreply.github.com>`이고 원격 저장소는 없다.
+- Git: `git status`, `git log -5 --oneline`. 저장소는 `portfolio-pro-v13` 폴더의 `main` 브랜치이며, 상위 다운로드 폴더는 저장소가 아니다. 원격 저장소는 `https://github.com/onesun-arch/portfolio-pro-v13`이다.
 
 ## Git 설정 확인
 
 - 저장소 범위: `portfolio-pro-v13` 폴더만 사용한다.
-- GitHub 공개 범위: 비공개 저장소로 준비한다.
-- GitHub 저장소 생성, push, 배포: 외부 공개 금지 원칙에 따라 아직 실행하지 않는다.
-- 실제 사용자의 GitHub 이름과 이메일은 확인하지 않고 추측하지 않는다.
+- GitHub 공개 범위: 비공개 저장소로 확정했다.
+- GitHub 저장소 생성과 `main` push: 사용자의 명시적 승인 후 완료했다. 마지막 원격 커밋은 `23ada7893cd4e95232c6c2c541b038693006be8e`이다.
+- 로컬 미커밋 파일 5개는 push에 포함하지 않았으므로 다음 작업에서 먼저 검토한다.
 
 ## 2026-12-10 자격증·glass UI 업데이트
 
