@@ -14,6 +14,15 @@ from datetime import datetime, timezone
 from email.message import EmailMessage
 from pathlib import Path
 
+# Prefer the Windows/macOS system trust store when the Python distribution has
+# one available. This fixes corporate/proxy certificate chains without turning
+# off TLS certificate verification.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except (ImportError, RuntimeError):
+    pass
+
 import server
 
 ROOT = Path(__file__).resolve().parent

@@ -48,7 +48,13 @@ def fetch_bytes(req,timeout=25):
         if host=='news.google.com':
             try:
                 user_agent=req.headers.get('User-Agent','Mozilla/5.0')
-                result=subprocess.run(['curl.exe','--fail','--silent','--show-error','--location','--max-time',str(max(5,int(timeout))),'-A',user_agent,req.full_url],capture_output=True,timeout=timeout+5,check=True)
+                curl_args=['curl.exe','--fail','--silent','--show-error','--location','--max-time',str(max(5,int(timeout))),'-A',user_agent,req.full_url]
+                # Windows Schannel can fail only while checking certificate
+                # revocation even when the certificate itself is valid. Keep
+                # normal certificate validation and skip that unavailable
+                # revocation lookup for this narrow Google News fallback.
+                if os.name=='nt': curl_args.insert(1,'--ssl-no-revoke')
+                result=subprocess.run(curl_args,capture_output=True,timeout=timeout+5,check=True)
                 if result.stdout: return result.stdout[:2_000_000]
             except (FileNotFoundError,subprocess.SubprocessError,OSError):
                 pass

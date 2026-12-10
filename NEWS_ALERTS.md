@@ -1,8 +1,14 @@
 # 뉴스 이메일 알림
 
+## 현재 권장 방식
+
+교안처럼 다른 기기와 컴퓨터가 꺼진 상태에서도 매일 메일을 받으려면 [APPS_SCRIPT_NEWS_ALERT.md](APPS_SCRIPT_NEWS_ALERT.md)의 Google Apps Script 방식을 사용합니다. 아래 Python·Gmail SMTP 방식은 로컬 Ollama와 한 PC에서 함께 실험할 때만 보조 경로로 남겨 둡니다.
+
 ## 무엇이 오는가
 
 Google News RSS에서 새 기사를 가져오고, 로컬 Ollama `qwen2.5:3b`가 선택한 프롬프트로 정리한 뒤 이메일로 보냅니다. Google News RSS 자체는 무료입니다. 이메일 발송은 Gmail SMTP를 사용하므로 발송 계정의 2단계 인증과 앱 비밀번호가 필요합니다.
+
+Windows에서 Python 인증서 오류가 나면 이 프로젝트는 설치되어 있는 `truststore`를 사용해 Windows 신뢰 저장소를 우선 사용합니다. 없는 PC에서는 CMD에서 `python -m pip install truststore`를 한 번 실행하면 됩니다. 인증서 검증을 끄는 방식은 사용하지 않습니다.
 
 Google News 앱의 일일 브리핑 이메일과 이 기능은 다릅니다. Google이 보내는 기본 브리핑은 Google News 설정에서 켤 수 있고, 이 기능은 사용자가 정한 검색어와 프롬프트로 요약합니다.
 
