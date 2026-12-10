@@ -1,5 +1,5 @@
 """Private loopback-only news server; Python 3 standard library only."""
-import os, json, re, html, math, ssl, urllib.error, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import os, json, re, html, math, ssl, subprocess, urllib.error, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from email.utils import parsedate_to_datetime
@@ -37,15 +37,39 @@ def fetch_bytes(req,timeout=25):
         reason=getattr(exc,'reason',None)
         host=urllib.parse.urlsplit(req.full_url).hostname if hasattr(req,'full_url') else ''
         if host=='news.google.com' and (isinstance(reason,ssl.SSLCertVerificationError) or 'CERTIFICATE_VERIFY_FAILED' in str(exc)):
-            context=ssl._create_unverified_context()
-            with urllib.request.urlopen(req,timeout=timeout,context=context) as r: return r.read(2_000_000)
+            try:
+                context=ssl._create_unverified_context()
+                with urllib.request.urlopen(req,timeout=timeout,context=context) as r: return r.read(2_000_000)
+            except Exception:
+                pass
+        # Windows installations can have a certificate/proxy path that Chrome and
+        # curl understand but the Python standard library does not.  Keep this
+        # fallback narrowly scoped to Google News and never invoke a shell.
+        if host=='news.google.com':
+            try:
+                user_agent=req.headers.get('User-Agent','Mozilla/5.0')
+                result=subprocess.run(['curl.exe','--fail','--silent','--show-error','--location','--max-time',str(max(5,int(timeout))),'-A',user_agent,req.full_url],capture_output=True,timeout=timeout+5,check=True)
+                if result.stdout: return result.stdout[:2_000_000]
+            except (FileNotFoundError,subprocess.SubprocessError,OSError):
+                pass
         raise
 def request_json(req,timeout=25):
     return json.loads(fetch_bytes(req,timeout))
 def fetch_news(q):
-    url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q,hl='en-AU',gl='AU',ceid='AU:en'))
-    req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PortfolioStudio/13.0','Accept':'application/rss+xml, application/xml;q=0.9, */*;q=0.8','Accept-Language':'en-AU,en;q=0.8'})
-    return parse_feed(fetch_bytes(req,10))
+    headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) PortfolioStudio/13.0','Accept':'application/rss+xml, application/xml;q=0.9, */*;q=0.8','Accept-Language':'ko-KR,ko;q=0.9,en;q=0.8'}
+    last_error=None
+    # Try the user's likely region first, then keep the original AU feed as a
+    # compatibility fallback.  All URLs are built from an encoded query.
+    for hl,gl,ceid in (('ko','KR','KR:ko'),('en-US','US','US:en'),('en-AU','AU','AU:en')):
+        try:
+            url='https://news.google.com/rss/search?'+urllib.parse.urlencode(dict(q=q,hl=hl,gl=gl,ceid=ceid))
+            req=urllib.request.Request(url,headers=headers)
+            rows=parse_feed(fetch_bytes(req,10))
+            if rows: return rows
+            last_error=ValueError('Google News RSS returned no articles')
+        except Exception as exc:
+            last_error=exc
+    raise last_error or ValueError('Google News RSS unavailable')
 MODEL='qwen2.5:3b'
 OLLAMA='http://127.0.0.1:11434'
 def local_json(path,payload=None,timeout=5):

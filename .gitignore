@@ -4,3 +4,5 @@ node_modules/
 tests/screenshots/
 .env
 .env.*
+!.env.example
+.news-alert-state.json

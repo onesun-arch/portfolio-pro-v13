@@ -12,6 +12,11 @@ class Test(unittest.TestCase):
  def test_ollama_payload(self):
   with patch('server.local_json',return_value={'response':'translated'}) as call:
    self.assertEqual(server.analyze('fish','excerpt','ko'),'translated'); self.assertEqual(call.call_args.args[0],'/api/generate'); self.assertEqual(call.call_args.args[1]['model'],'qwen2.5:3b'); self.assertFalse(call.call_args.args[1]['stream'])
+ def test_news_locale_retry(self):
+  with patch('server.fetch_bytes',side_effect=[urllib.error.URLError('temporary'),XML]) as fetch:
+   rows=server.fetch_news('salmon')
+   self.assertEqual(rows[0]['title'],'Salmon farm')
+   self.assertIn('hl=en-US',fetch.call_args_list[1].args[0].full_url)
  def test_status(self):
   with patch('server.local_json',return_value={'models':[{'name':'qwen2.5:3b'}]}): self.assertTrue(server.ai_status()['ready'])
   with patch('server.local_json',side_effect=ConnectionError): self.assertFalse(server.ai_status()['ollama'])
