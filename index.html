@@ -395,7 +395,7 @@ ko:{name:'한태양.',intro:'양식 현장의 경험과 AI 기술을 연결해 �
 en:{name:'Tae-yang Han.',intro:'I aim to solve practical problems by connecting aquaculture experience with AI technology.',explore:'Explore projects ↓',profile:'PROFILE / PRIVATE DRAFT',goal:'International aquaculture career',experience:'Visited salmon farms in Tasmania, Australia; gained aquaculture placement, ornamental fish care and recirculating system experience.',held:'Qualifications held',course:'Course areas',projects:'Projects',projectTitle:'Project library',certs:'Qualifications & certifications',news:'Industry news',certNote:'Based on self-reported information. Verify certificates and official English titles before submission.',heldCountLabel:'Currently held',writtenCountLabel:'Written exam passed',plannedCountLabel:'Planned additions',goalCountLabel:'Final goal',certDataNote:'16 held qualifications and certifications · 2 written exams passed · 4 planned additions · Final goal: 21',newsDesc:'Search live RSS, save articles, and translate or summarize. Verified snapshots are available without the local server.',find:'Search news',saveTitle:'Saved articles',save:'Save',close:'Close',installTitle:'Install on mobile',installDesc:'After HTTPS deployment, use Safari Share → Add to Home Screen on iPhone, or Chrome menu → Install app on Android.',privacy:'Private draft · No school name, contact details or face photo · Review qualifications and sharing permissions before publishing.',all:'All',ai:'AI / development',study:'Learning',media:'Media',detail:'View details',source:'Open existing file',none:'No matching projects',empty:'No saved articles.',remove:'Remove',saved:'Saved.',invalid:'Enter an http or https URL.',duplicate:'Already saved.',search:'Search projects',status:'Status',tech:'Technology / approach',next:'Next step'}};
 const LIB='https://chatgpt.com/library?account_id=3e8aa745-f791-4647-95fd-aa89090b53a9&file_id=';
 const data=[
- ['news','ai','뉴스 자동화 알림','News automation','RSS 검색·기사 보관·번역과 요약을 구현했습니다.','RSS search, bookmarks, translation and summaries.','서버 연동형','Server-enabled','RSS / Python / localStorage','실시간 연결 및 로컬 AI 확인, 알림은 미구현','Verify live network and local AI; alerts not implemented',[]],
+ ['news','ai','뉴스 자동화 알림','News automation','RSS 검색·기사 보관·번역과 요약을 구현했습니다.','RSS search, bookmarks, translation and summaries.','서버 연동형','Server-enabled','RSS / Python / localStorage','실시간 연결·로컬 AI·앱 실행 중 브라우저 알림','Live network, local AI and browser alerts while the app is open',[]],
  ['study','study','일정·공부 앱','Study planner','자격증·영어 학습 관리와 기존 학습 도구 연결.','Certification and English study tools.','기존 자료 연결','Existing resources linked','HTML / quiz tools','일정 및 오답 기록 통합','Integrate schedules and review records',[['VOCAB LOOP','libfile_a84a3c15bb8c8191a82a56a000c53aab'],['수질시험 / Water quality quiz','libfile_6012e089d404819192a828d3fd2a9311']]],
  ['mcp','ai','MCP 프로젝트','MCP project','AI와 외부 서비스의 도구 연결을 연구하는 실습 영역.','Explore connecting AI with external services.','기획','Planned','Model Context Protocol','실제 도구 연동 및 검증','Connect and validate a real tool',[]],
  ['api','ai','API 앱','API application','MedPair 및 어류·수조 관련 앱 개발 경험을 소개.','MedPair and fish/tank app development experience.','기존 자료 연결','Existing resource linked','HTML / API integration (planned)','API 연결 및 안전성 검증','Validate API integration and safety',[['MedPair-local','libfile_a39992d161d881919b06ce829d87420a']]],
@@ -540,4 +540,47 @@ function galleryMove(dir){const g=$('cards');if(typeof g.scrollBy==='function')g
 $('prev').onclick=()=>galleryMove(-1);$('next').onclick=()=>galleryMove(1);
 render();if(location.protocol!=='file:')searchFeed();if(typeof IntersectionObserver==='function'&&typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target)}}},{threshold:.12});document.querySelectorAll('main > section:not(.hero)').forEach(el=>{el.classList.add('reveal');observer.observe(el)})}
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script><script>
+/* Local news alerts: real browser notifications while the PWA is open. */
+(function(){
+  const alertStyle=document.createElement('style');alertStyle.textContent='.news-alert-panel{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.36);backdrop-filter:blur(14px);display:grid;gap:10px}.news-alert-panel strong{font-size:17px}.news-alert-panel p{margin:0}.alert-actions{display:flex;flex-wrap:wrap;gap:8px}.alert-actions button{min-height:42px}.news-alert-panel #enableNewsAlerts{background:var(--cta);color:var(--ctatext);border-color:transparent}.news-alert-panel #enableNewsAlerts:hover{background:var(--a);color:#fff}@media(max-width:520px){.news-alert-panel{padding:15px}.alert-actions button{flex:1 1 140px}}';document.head.append(alertStyle);
+  const alertCopy={ko:{title:'뉴스 알림',desc:'앱을 열어 둔 동안 새 RSS 기사를 확인합니다. 휴대폰에서 알림 권한을 허용하세요.',enable:'알림 켜기',disable:'알림 끄기',check:'새 뉴스 확인',unsupported:'이 브라우저는 알림을 지원하지 않습니다.',permission:'브라우저 알림 권한이 필요합니다.',enabled:'알림 켜짐 · 앱을 열어 둔 동안 15분마다 확인합니다.',disabled:'알림이 꺼져 있습니다.',server:'실시간 확인은 START_V13.bat로 로컬 서버를 실행한 뒤 가능합니다.',first:'현재 기사를 기준으로 알림을 준비했습니다.',newArticles:'새 뉴스 {n}건을 확인했습니다.',error:'뉴스 확인 실패 · 로컬 서버와 Ollama는 알림 자체에는 필요하지 않지만 RSS 서버가 필요합니다.'},en:{title:'News alerts',desc:'Checks for new RSS articles while the app is open. Allow browser notifications on your phone.',enable:'Enable alerts',disable:'Disable alerts',check:'Check news',unsupported:'This browser does not support notifications.',permission:'Browser notification permission is required.',enabled:'Alerts on · checks every 15 minutes while the app is open.',disabled:'Alerts are off.',server:'Live checks require the local server from START_V13.bat.',first:'The current articles are now used as the alert baseline.',newArticles:'Found {n} new article(s).',error:'News check failed · the local RSS server is required.'}};
+  let newsAlertState=read('ht-news-alerts',{enabled:false,seen:[],initialized:false});
+  if(!newsAlertState||typeof newsAlertState!=='object')newsAlertState={enabled:false,seen:[],initialized:false};
+  if(!Array.isArray(newsAlertState.seen))newsAlertState.seen=[];
+  let newsAlertTimer=null;
+  const alertText=k=>(alertCopy[lang]||alertCopy.ko)[k];
+  const alertPanel=document.createElement('aside');alertPanel.className='news-alert-panel';alertPanel.innerHTML='<div><strong id="newsAlertTitle"></strong><p id="newsAlertDesc" class="small"></p></div><div class="alert-actions"><button id="enableNewsAlerts" type="button"></button><button id="checkNewsAlerts" type="button"></button></div><p id="newsAlertStatus" class="small" role="status"></p>';
+  $('news').querySelector('.news-control')?.append(alertPanel);
+  const alertStatus=msg=>{const el=$('newsAlertStatus');if(el)el.textContent=msg};
+  function renderNewsAlert(){
+    if(!$('newsAlertTitle'))return;
+    $('newsAlertTitle').textContent=alertText('title');$('newsAlertDesc').textContent=alertText('desc');
+    const enabled=newsAlertState.enabled;$('enableNewsAlerts').textContent=enabled?alertText('disable'):alertText('enable');$('checkNewsAlerts').textContent=alertText('check');
+    alertStatus(enabled?alertText('enabled'):alertText('disabled'));
+  }
+  function saveNewsAlert(){return write('ht-news-alerts',newsAlertState)}
+  function notifyNews(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body,tag:'ht-news-alert'});}
+  async function checkNewsAlerts(){
+    if(!newsAlertState.enabled){alertStatus(alertText('disabled'));return}
+    const q=($('query')?.value||'').trim()||'aquaculture';
+    try{
+      const response=await fetch('/api/news?q='+encodeURIComponent(q),{cache:'no-store'});if(!response.ok)throw Error('RSS unavailable');
+      const data=await response.json();const rows=Array.isArray(data.articles)?data.articles:[];const previous=new Set(newsAlertState.seen);const wasInitialized=Boolean(newsAlertState.initialized);const urls=rows.map(a=>a.url).filter(Boolean);const fresh=wasInitialized?rows.filter(a=>a.url&&!previous.has(a.url)):[];
+      newsAlertState.seen=[...new Set([...urls,...newsAlertState.seen])].slice(0,100);newsAlertState.initialized=true;saveNewsAlert();
+      if(fresh.length){const first=fresh[0];notifyNews(alertText('title'),(lang==='ko'&&first.koTitle?first.koTitle:first.title)||alertText('title'));alertStatus(alertText('newArticles').replace('{n}',String(fresh.length)))}else if(!wasInitialized)alertStatus(alertText('first'));else alertStatus(alertText('enabled'));
+    }catch{alertStatus(alertText('server'))}
+  }
+  $('enableNewsAlerts')?.addEventListener('click',async()=>{
+    if(newsAlertState.enabled){newsAlertState.enabled=false;saveNewsAlert();if(newsAlertTimer)clearInterval(newsAlertTimer);newsAlertTimer=null;renderNewsAlert();return}
+    if(!('Notification'in window)){alertStatus(alertText('unsupported'));return}
+    const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+    if(permission!=='granted'){alertStatus(alertText('permission'));return}
+    newsAlertState.enabled=true;saveNewsAlert();renderNewsAlert();notifyNews(alertText('title'),alertText('enabled'));await checkNewsAlerts();newsAlertTimer=setInterval(checkNewsAlerts,15*60*1000);
+  });
+  $('checkNewsAlerts')?.addEventListener('click',checkNewsAlerts);
+  $('lang')?.addEventListener('click',()=>setTimeout(renderNewsAlert,0));
+  if(newsAlertState.enabled&&'Notification'in window&&Notification.permission==='granted')newsAlertTimer=setInterval(checkNewsAlerts,15*60*1000);
+  renderNewsAlert();
+})();
 </script></body></html>
