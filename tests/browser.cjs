@@ -5,7 +5,7 @@ const fs=require('node:fs');const path=require('node:path');const screenshots=pa
  const b=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
  for(const size of [{width:1920,height:1080},{width:1440,height:1000},{width:768,height:1024},{width:390,height:844},{width:320,height:740}]){
  const page=await b.newPage({viewport:size});let errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:8769/',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:8770/',{waitUntil:'domcontentloaded'});
  await page.locator('.stage').waitFor();
  assert.equal(await page.locator('.float').count(),6);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -17,7 +17,7 @@ const fs=require('node:fs');const path=require('node:path');const screenshots=pa
  await page.locator('#theme').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');await page.locator('#theme').click();
  await page.locator('#diagnose').click();await page.waitForFunction(()=>document.querySelector('#diagStatus').textContent.includes('RSS'));
  assert.equal(errors.length,0,errors.join(';'));
- await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(screenshots,'v9-'+size.width+'.png')});
+ await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(screenshots,'v10-'+size.width+'.png')});
  console.log('PASS real browser '+size.width+'px: collage links, language, theme, diagnostics, no overflow or JS errors');
  await page.close();
  }

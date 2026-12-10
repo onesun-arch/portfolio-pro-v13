@@ -17,18 +17,18 @@ PASS manifest and cache assets exist
 PASS safe import validation
 PASS record import merges tasks and bookmarks
 ALL PASSED (DOM simulation, not a browser)
-127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/news?q=salmon HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/news?q=salmon HTTP/1.1" 502 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/news?q=salmon HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /api/status HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "GET /server.py HTTP/1.1" 404 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "POST /api/analyze HTTP/1.1" 503 -
-127.0.0.1 - - [10/Dec/2026 09:01:27] "POST /api/analyze HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/news?q=salmon HTTP/1.1" 502 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "GET /server.py HTTP/1.1" 404 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "POST /api/analyze HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:04:58] "POST /api/analyze HTTP/1.1" 200 -
 .....
 ----------------------------------------------------------------------
-Ran 5 tests in 0.528s
+Ran 5 tests in 0.525s
 
 OK
 
-REAL BROWSER: launch attempted, failed because /usr/lib/chromium/chromium not found. Actual rendering/mobile/PWA and live Ollama/RSS not verified in this turn.
+REAL BROWSER: launch attempted; Chromium executable unavailable. Actual rendering / mobile / PWA and live RSS / Ollama not verified in this turn.
