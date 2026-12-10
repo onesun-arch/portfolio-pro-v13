@@ -14,6 +14,13 @@ const baseUrl=process.env.BASE_URL||'http://127.0.0.1:8773/';
  assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.stage .float')].every(el=>{const r=el.getBoundingClientRect(),s=el.closest('.stage').getBoundingClientRect();return r.left>=s.left-1&&r.right<=s.right+1&&r.top>=s.top-1&&r.bottom<=s.bottom+1})),true);
  assert.equal(await page.evaluate(()=>[...document.querySelectorAll('#certs .cert,#certs .small')].every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})),true);
  assert.equal(await page.locator('.float').count(),6);
+ assert.equal(await page.locator('#certs .cert').count(),24);
+ assert.ok(await page.locator('#certs').getByText('TOEIC',{exact:false}).count());
+ await page.locator('#certFilters button').filter({hasText:'현재 보유'}).click();
+ assert.equal(await page.locator('#certs .cert').count(),18);
+ assert.ok(await page.locator('#certList').getByText('AI-901',{exact:false}).count());
+ if(size.width===390){await page.locator('#certs').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(screenshots,'verified-certificates-390-latest.png'),fullPage:false})}
+ await page.locator('#certFilters button').filter({hasText:'전체'}).click();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  for(const key of ['news','study','mcp','api','shorts','business']){
  await page.locator('#hero-'+key).click();assert.equal(await page.locator('#detail').evaluate(e=>e.open),true);await page.locator('#detailContent .primary').click();const target=key==='news'?'news':key==='study'?'planner':'lab';await page.locator('#featureMount #'+target).waitFor({state:'visible'});assert.equal(await page.locator('#detail').evaluate(e=>e.open),true);
