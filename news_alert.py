@@ -136,7 +136,8 @@ def render_links(articles):
 
 def send_email(articles, digest, provider, test=False):
     user = os.getenv('SMTP_USER', '').strip()
-    password = os.getenv('SMTP_PASSWORD', '').strip()
+    # Google displays app passwords in grouped blocks; accept pasted spaces.
+    password = ''.join(os.getenv('SMTP_PASSWORD', '').split())
     recipient = os.getenv('NEWS_ALERT_TO', '').strip()
     if not user or not password or not recipient:
         raise RuntimeError('SMTP_USER, SMTP_PASSWORD, NEWS_ALERT_TO를 .env에 설정하세요.')
