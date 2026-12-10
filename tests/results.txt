@@ -17,19 +17,26 @@ PASS water form rejects invalid range and calculates
 PASS manifest and cache assets exist
 PASS safe import validation
 PASS record import merges tasks and bookmarks
+PASS live RSS UI fetch contract (mock)
+PASS article AI request response and button restoration (mock)
+PASS ready diagnostics UI (mock)
+PASS manual AI request and button restoration (mock)
+PASS AI service error is visible (mock)
+PASS RSS failure falls back to snapshot (mock)
+PASS install event workflow (mock)
 ALL PASSED (DOM simulation, not a browser)
-127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/news?q=salmon HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/news?q=salmon HTTP/1.1" 502 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/news?q=salmon HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /api/status HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "GET /server.py HTTP/1.1" 404 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "POST /api/analyze HTTP/1.1" 503 -
-127.0.0.1 - - [10/Dec/2026 09:08:40] "POST /api/analyze HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "GET /api/news?q=salmon HTTP/1.1" 502 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "GET /api/news?q=salmon HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "GET /server.py HTTP/1.1" 404 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "POST /api/analyze HTTP/1.1" 503 -
+127.0.0.1 - - [10/Dec/2026 09:13:51] "POST /api/analyze HTTP/1.1" 200 -
 .....
 ----------------------------------------------------------------------
-Ran 5 tests in 0.553s
+Ran 5 tests in 0.523s
 
 OK
 
-REAL BROWSER: launch attempted; Chromium executable unavailable. Actual rendering / mobile / PWA and live RSS / Ollama not verified in this turn.
+Real HTTP check: /, /manifest.webmanifest, /sw.js, /api/status returned 200. Ollama ready=false (not available). /api/news returned 502 (RSS unavailable). Real Chromium failed to launch: executable missing. Mobile visual and PWA installation remain unverified.
