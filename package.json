@@ -1,1 +1,1 @@
-{"name":"han-portfolio-studio-v12","private":true,"scripts":{"test":"node tests/smoke.cjs","test:browser":"node tests/browser.cjs"},"devDependencies":{"playwright":"^1.51.0"}}
+{"name":"han-portfolio-studio-v13","private":true,"scripts":{"test":"node tests/smoke.cjs","test:browser":"node tests/browser.cjs"},"devDependencies":{"playwright":"^1.51.0"}}

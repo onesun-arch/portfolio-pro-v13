@@ -87,6 +87,6 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json({'text':analyze(title,desc,lang)})
         except Exception: return self.send_json({'error':'Local AI unavailable; check Ollama and model'},502)
 if __name__=='__main__':
-    port=int(os.getenv('PORT','8772'))
+    port=int(os.getenv('PORT','8773'))
     print(f'Private preview: http://127.0.0.1:{port}',flush=True)
     ThreadingHTTPServer(('127.0.0.1',port),Handler).serve_forever()
